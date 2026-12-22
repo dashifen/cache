@@ -1,0 +1,24 @@
+{
+  "name": "dashifen/cache",
+  "description": "A rudimentary caching mechanism that stores expensive-to-compute information in memory while producing an HTTP response.",
+  "minimum-stability": "stable",
+  "type": "project",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "David Dashifen Kees",
+      "email": "dashifen@dashifen.com",
+      "role": "developer"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Dashifen\\Caching\\": "src"
+    }
+  },
+  "require": {
+    "php": ">=8.4",
+    "dashifen/exception": "^2.0",
+    "psr/simple-cache": "^3.0"
+  }
+}
