@@ -3,8 +3,8 @@
 namespace Dashifen\Caching\Caches;
 
 use DateInterval;
+use Dashifen\Caching\CacheException;
 use Dashifen\Caching\Caches\Abstracts\AbstractPrefixedCache;
-use Dashifen\Caching\Factory\Traits\ExpirationCalculationTrait;
 
 /**
  * This stores cached values in wp_options not as transients but as persistent
@@ -16,8 +16,6 @@ use Dashifen\Caching\Factory\Traits\ExpirationCalculationTrait;
  */
 class WordPressDatabaseCache extends AbstractPrefixedCache
 {
-  use ExpirationCalculationTrait;
-  
   private const string WP_PREFIX = '_db-cache_';
   
   /**
@@ -28,6 +26,8 @@ class WordPressDatabaseCache extends AbstractPrefixedCache
    * options that might use the same prefix.
    *
    * @param string $prefix
+   *
+   * @throws CacheException
    */
   public function __construct(string $prefix)
   {

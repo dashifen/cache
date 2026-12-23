@@ -6,7 +6,6 @@ use DateInterval;
 use Dashifen\Caching\CacheException;
 use Psr\SimpleCache\InvalidArgumentException;
 use Dashifen\Caching\Caches\Abstracts\AbstractPrefixedCache;
-use Dashifen\Caching\Factory\Traits\ExpirationCalculationTrait;
 
 /**
  * The transient cache stores cached values using WP transients.  This is less
@@ -15,8 +14,6 @@ use Dashifen\Caching\Factory\Traits\ExpirationCalculationTrait;
  */
 class WordPressTransientCache extends AbstractPrefixedCache
 {
-  use ExpirationCalculationTrait;
-  
   /**
    * Adds, to our parent's validation, a check on the key's length.
    *

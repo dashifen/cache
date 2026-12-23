@@ -1,10 +1,8 @@
 <?php
 
-namespace Dashifen\Caching\Factory;
+namespace Dashifen\Caching;
 
-use Dashifen\Caching\CacheType;
 use Psr\SimpleCache\CacheInterface;
-use Dashifen\Caching\CacheException;
 use Dashifen\Caching\Caches\ArrayCache;
 use Dashifen\Caching\Caches\WordPressDatabaseCache;
 use Dashifen\Caching\Caches\WordPressTransientCache;
