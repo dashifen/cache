@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\Caching\Caches;
+namespace Dashifen\Caching\Caches\Abstracts;
 
 use DateInterval;
 use Psr\SimpleCache\CacheInterface;

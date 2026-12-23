@@ -3,6 +3,7 @@
 namespace Dashifen\Caching\Caches;
 
 use DateInterval;
+use Dashifen\Caching\Caches\Abstracts\AbstractCache;
 
 /**
  * The array cache stores information in memory for the length of one HTTP

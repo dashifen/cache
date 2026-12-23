@@ -4,8 +4,6 @@ namespace Dashifen\Caching\Factory;
 
 use Dashifen\Caching\CacheType;
 use Psr\SimpleCache\CacheInterface;
-use Dashifen\Caching\Caches\ArrayCache;
-use Dashifen\Caching\Caches\TransientCache;
 
 class CacheFactory
 {
@@ -19,10 +17,6 @@ class CacheFactory
    */
   public static function produceCache(CacheType $type, ?string $prefix = null): CacheInterface
   {
-    return match ($type) {
-      CacheType::Array     => new ArrayCache,
-      CacheType::Transient => new TransientCache($prefix),
-    };
+    return new $type->value($prefix);
   }
-  
 }

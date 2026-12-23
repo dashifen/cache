@@ -2,8 +2,9 @@
 
 namespace Dashifen\Caching;
 
-enum CacheType
+enum CacheType: string
 {
-  case Array;
-  case Transient;
+  case Array = 'ArrayCache';
+  case WordPressTransient = 'WordPressTransientCache';
+  case WordPressDatabase = 'WordPressDatabaseCache';
 }
