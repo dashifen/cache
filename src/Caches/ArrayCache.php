@@ -9,12 +9,17 @@ use Dashifen\Caching\Caches\Abstracts\AbstractCache;
  * The array cache stores information in memory for the length of one HTTP
  * response.  This means it doesn't really use TTL's or expiration, since it
  * all expires when the response is sent.  This makes it useful for storing
- * information that's expensive to compute and we don't want to spend the time
+ * information that's expensive to compute, and we don't want to spend the time
  * to do so more than ones per request.
  */
 class ArrayCache extends AbstractCache
 {
-  protected array $cache = [];
+  /**
+   * The array cache constructor sets the cache property by promotion.  This
+   * allows the calling scope to send us an array that should already be
+   * considered a part of the cache.
+   */
+  public function __construct(protected array $cache = []) {}
   
   /**
    * Retrieves a value from the cache.

@@ -5,8 +5,8 @@ namespace Dashifen\Caching\Caches;
 use DateInterval;
 use Dashifen\Caching\CacheException;
 use Psr\SimpleCache\InvalidArgumentException;
-use Dashifen\Caching\Traits\ExpirationCalculationTrait;
 use Dashifen\Caching\Caches\Abstracts\AbstractPrefixedCache;
+use Dashifen\Caching\Factory\Traits\ExpirationCalculationTrait;
 
 /**
  * The transient cache stores cached values using WP transients.  This is less

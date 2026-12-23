@@ -13,8 +13,16 @@ abstract class AbstractPrefixedCache extends AbstractCache
    * promoted property.
    *
    * @param string $prefix
+   *
+   * @throws CacheException
    */
-  public function __construct(protected(set) string $prefix) {}
+  public function __construct(protected(set) string $prefix)
+  {
+    if (empty($this->prefix)) {
+      throw new CacheException('Cache prefix cannot be empty.',
+        CacheException::INVALID_PREFIX);
+    }
+  }
   
   /**
    * Adds, to our parent's validation, the check for a prefixed key.
@@ -53,8 +61,8 @@ abstract class AbstractPrefixedCache extends AbstractCache
     global $wpdb;
     $query = /** @lang txt */
       <<< QUERY
-        SELECT option_name FROM $wpdb->options
-        WHERE option_name LIKE '$wpPrefix$this->prefix%'
+      SELECT option_name FROM $wpdb->options
+      WHERE option_name LIKE '$wpPrefix$this->prefix%'
       QUERY;
     
     $results = [];

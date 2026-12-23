@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\Caching\Traits;
+namespace Dashifen\Caching\Factory\Traits;
 
 use DateTime;
 use DateInterval;

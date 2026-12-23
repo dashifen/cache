@@ -3,8 +3,8 @@
 namespace Dashifen\Caching\Caches;
 
 use DateInterval;
-use Dashifen\Caching\Traits\ExpirationCalculationTrait;
 use Dashifen\Caching\Caches\Abstracts\AbstractPrefixedCache;
+use Dashifen\Caching\Factory\Traits\ExpirationCalculationTrait;
 
 /**
  * This stores cached values in wp_options not as transients but as persistent
