@@ -11,12 +11,12 @@ use Dashifen\Caching\Caches\Abstracts\AbstractPrefixedCache;
  * options.  This requires that we manage expiration dates herein rather than
  * relying on the WP transient API to do so, but the benefit of this extra work
  * is that we can specify expirations not as an interval in the future, as
- * transients require, but as fixed times based on some other trigger, e.g. a
- * file's modification date.
+ * transients require, but as fixed times based on some other trigger, e.g. if
+ * a file has been modified, then a cached value has expired.
  */
 class WordPressDatabaseCache extends AbstractPrefixedCache
 {
-  private const string WP_PREFIX = '_db-cache_';
+  public const string WP_PREFIX = '_db-cache_';
   
   /**
    * WP core adds a transient prefix to our keys (which are prefixed by
@@ -37,14 +37,23 @@ class WordPressDatabaseCache extends AbstractPrefixedCache
   /**
    * Retrieves a value from the cache.
    *
-   * @param string $key
-   * @param mixed  $default
+   * @param string   $key
+   * @param mixed    $default
+   * @param int|null $limit
    *
    * @return mixed
    */
-  protected function retrieve(string $key, mixed $default): mixed
+  protected function retrieve(string $key, mixed $default, ?int $limit = 0): mixed
   {
-    return get_option($key, $default);
+    // the check method below handles the logic related to our limit.  so,
+    // we'll call it first and if it returns true, return the option value or
+    // $default as needed.  check may also run get_option for this key, but if
+    // so, WP will have it in its object cache; we won't have to hit the
+    // database again.
+    
+    return $this->check($key, $limit)
+      ? get_option($key)
+      : $default;
   }
   
   /**
@@ -81,7 +90,7 @@ class WordPressDatabaseCache extends AbstractPrefixedCache
    */
   protected function remove(string $key): bool
   {
-    return delete_option("$key-ttl") && delete_option($key);
+    return delete_option("$key-expiration") && delete_option($key);
   }
   
   /**
@@ -97,20 +106,31 @@ class WordPressDatabaseCache extends AbstractPrefixedCache
   }
   
   /**
-   * Checks for $key in the cache.
+   * Checks for $key in the cache and returns true when found.
    *
-   * @param string $key
+   * @param string   $key
+   * @param int|null $limit
    *
    * @return bool
    */
-  protected function check(string $key): bool
+  protected function check(string $key, ?int $limit = null): bool
   {
-    // WP doesn't have a has_option method.  so, instead, we get the option
-    // specified by $key passing null as a default.  if we get null back, then
-    // the option did not exist.  plus, a null in the database is returned as
-    // an empty string, according to the WP docs, so the only way we get a null
-    // back is based on our default.
+    // if the limit isn't null, then we want to see if the one stored in the
+    // database for this key is greater than the provided timestamp.  if so,
+    // then it has expired.  we'll both delete the information from the
+    // database (to save on storage) and return false.
+
+    if ($limit !== null && get_option("$key-expiration", 0) > $limit) {
+      $this->remove($key);
+      return false;
+    }
     
-    return get_option($key, null) === null;
+    // if we're still here, then either $limit was null or the data in the
+    // database hasn't expired.  either way, because there's no has_option WP
+    // function, we'll get our option with a null default.  the WPDB returns
+    // null DB values as empty strings, so the way we get a null back is if
+    // $key doesn't exist.
+    
+    return get_option($key, null) !== null;
   }
 }

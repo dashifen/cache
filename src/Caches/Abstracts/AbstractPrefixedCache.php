@@ -30,6 +30,18 @@ abstract class AbstractPrefixedCache extends AbstractCache
   }
   
   /**
+   * Given a key, makes sure it's prefixed and ready for our use.
+   *
+   * @param string $key
+   *
+   * @return string
+   */
+  public function prepareKey(string $key): string
+  {
+    return $this->prefix . $key;
+  }
+  
+  /**
    * Adds, to our parent's validation, the check for a prefixed key.
    *
    * @param string $key
